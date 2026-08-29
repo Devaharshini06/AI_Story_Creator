@@ -1,26 +1,182 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #f6e7b8;
+  --paper: #07070c;
+  --sun: #f5c542;
+  --gold: #d4af37;
+  --berry: #ff6b9d;
+  --sky: #5ad1ff;
+  --mint: #7ee0b0;
+  --grape: #e8c547;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-sun: var(--sun);
+  --color-gold: var(--gold);
+  --color-berry: var(--berry);
+  --color-sky: var(--sky);
+  --color-mint: var(--mint);
+  --color-grape: var(--grape);
+  --font-sans: var(--font-nunito);
+  --font-display: var(--font-fredoka);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100%;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--font-nunito), "Trebuchet MS", sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-fredoka), "Comic Sans MS", cursive;
+  letter-spacing: 0.01em;
+}
+
+.story-sky {
+  min-height: 100%;
+  background:
+    radial-gradient(900px 520px at 8% -12%, rgba(255, 75, 109, 0.28) 0%, transparent 58%),
+    radial-gradient(820px 480px at 100% 0%, rgba(90, 209, 255, 0.26) 0%, transparent 54%),
+    radial-gradient(740px 460px at 48% 108%, rgba(126, 224, 176, 0.18) 0%, transparent 55%),
+    radial-gradient(620px 380px at 72% 42%, rgba(245, 197, 66, 0.16) 0%, transparent 50%),
+    linear-gradient(165deg, #050509 0%, #120c08 42%, #0a0614 100%);
+}
+
+.cloud {
+  position: absolute;
+  border-radius: 999px;
+  opacity: 0.45;
+  filter: blur(18px);
+  background: linear-gradient(120deg, #ff4b6d, #ffb703, #7ee0b0, #5ad1ff, #c77dff);
+}
+
+.btn-play,
+.btn-quiet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  padding: 0.9rem 1.35rem;
+  font-weight: 800;
+  font-size: 1.05rem;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.btn-play {
+  background: linear-gradient(90deg, #a67c16, #f5c542, #ffe08a, #d4af37);
+  color: #140e04;
+  box-shadow: 0 8px 0 #6b5310;
+}
+
+.btn-play:hover {
+  transform: translateY(-2px);
+}
+
+.btn-play:disabled {
+  opacity: 0.45;
+  transform: none;
+  cursor: not-allowed;
+}
+
+.btn-quiet {
+  background: rgba(7, 7, 12, 0.7);
+  color: var(--ink);
+  border: 2px solid rgba(212, 175, 55, 0.55);
+}
+
+.btn-quiet:hover {
+  border-color: #ffe08a;
+}
+
+.chip {
+  border-radius: 1.25rem;
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  padding: 0.9rem 0.85rem;
+  text-align: left;
+  background: rgba(12, 10, 16, 0.82);
+  color: var(--ink);
+  box-shadow: 0 10px 0 rgba(0, 0, 0, 0.28);
+  transition: transform 160ms ease, border-color 160ms ease;
+}
+
+.chip:hover,
+.chip:focus-visible {
+  transform: translateY(-3px);
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--gold);
+  background: linear-gradient(
+    135deg,
+    rgba(212, 175, 55, 0.28),
+    rgba(255, 75, 109, 0.16),
+    rgba(90, 209, 255, 0.16)
+  );
+}
+
+.story-card {
+  background: linear-gradient(180deg, rgba(28, 22, 12, 0.92), rgba(10, 9, 16, 0.94));
+  border: 1px solid rgba(212, 175, 55, 0.32);
+  border-radius: 1.75rem;
+  box-shadow: 0 14px 0 rgba(0, 0, 0, 0.35);
+}
+
+.field {
+  border-radius: 1rem;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  background: rgba(7, 7, 12, 0.85);
+  color: var(--ink);
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+}
+
+.field option {
+  background: #120c08;
+  color: var(--ink);
+}
+
+.storyverse-mark {
+  font-size: clamp(3.4rem, 14vw, 9rem);
+  line-height: 0.9;
+  background: linear-gradient(
+    105deg,
+    #ff4b6d 0%,
+    #ffb703 18%,
+    #ffe08a 36%,
+    #7ee0b0 52%,
+    #5ad1ff 68%,
+    #c77dff 84%,
+    #d4af37 100%
+  );
+  background-size: 180% 180%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: sheen 8s ease-in-out infinite;
+  filter: drop-shadow(0 10px 28px rgba(212, 175, 55, 0.28));
+}
+
+@keyframes floaty {
+  0%,
+  100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes sheen {
+  0%,
+  100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.floaty {
+  animation: floaty 3.4s ease-in-out infinite;
 }
